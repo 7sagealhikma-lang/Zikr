@@ -104,10 +104,17 @@
             display: flex; justify-content: center; align-items: center; gap: 5px;
         }
         .btn-location:active { background: #b5952f; }
-        
-        .btn-fallback {
-            background: transparent; color: var(--primary); border: 1px solid var(--primary);
-            padding: 8px; border-radius: 8px; margin-top: 10px; cursor: pointer; font-family: inherit; font-size: 0.9rem;
+
+        .search-box {
+            display: flex; gap: 5px; margin-top: 10px;
+        }
+        .search-input {
+            flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #555;
+            background: rgba(0,0,0,0.5); color: white; font-family: inherit;
+        }
+        .btn-search {
+            background: #333; color: var(--primary); border: 1px solid var(--primary);
+            padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold;
         }
 
         .location-text { color: var(--primary); font-size: 0.9rem; margin-top: 10px; font-weight: bold; }
@@ -162,15 +169,23 @@
             <div class="salat-container">
                 <div class="salat-header">
                     <h2>የሰላት ሰዓቶች</h2>
+                    
                     <button class="btn-location" onclick="getLocation()">
                         📍 የእኔን አካባቢ ፈልግ (Get My Location)
                     </button>
-                    <span class="location-text" id="location-status">የአካባቢ ፍቃድ አልተሰጠም</span>
+
+                    <div style="font-size: 0.8rem; color: #888;">ወይም ከተማዎን በእንግሊዝኛ ይፃፉ (Or type City)</div>
+                    
+                    <div class="search-box">
+                        <input type="text" id="city-input" class="search-input" placeholder="e.g. Addis Ababa, Dubai">
+                        <button class="btn-search" onclick="searchCity()">ፈልግ</button>
+                    </div>
+
+                    <span class="location-text" id="location-status">ፍቃድ ወይም ከተማ ይምረጡ</span>
                 </div>
                 
                 <div id="prayer-times-list">
-                    <p style="text-align:center; color: #888; margin-top:20px;">እባክዎ ከላይ ያለውን ቁልፍ ተጭነው አካባቢዎን ያግኙ።</p>
-                    <button class="btn-fallback" onclick="loadFallbackTimes()">አዲስ አበባ ሰዓት አሳይ (Show Addis Ababa Times)</button>
+                    <p style="text-align:center; color: #888; margin-top:20px;">እባክዎ ከላይ ያለውን ቁልፍ ተጭነው ወይም ከተማ ፃፈው ሰዓቱን ያግኙ።</p>
                 </div>
             </div>
         </div>
@@ -248,7 +263,7 @@
             const listContainer = document.getElementById('prayer-times-list');
 
             if (!navigator.geolocation) {
-                statusText.innerText = "ብራውዘርዎ GPS አይደግፍም።";
+                statusText.innerText = "ብራውዘርዎ GPS አይደግፍም። ከተማ ይፃፉ።";
                 return;
             }
 
@@ -259,31 +274,50 @@
                 (position) => {
                     const lat = position.coords.latitude;
                     const lng = position.coords.longitude;
-                    statusText.innerText = `አካባቢ ተገኝቷል (Lat: ${lat.toFixed(2)}, Lon: ${lng.toFixed(2)})`;
+                    statusText.innerText = `GPS: Lat ${lat.toFixed(2)}, Lon ${lng.toFixed(2)}`;
                     fetchPrayerTimes(lat, lng);
                 },
                 (error) => {
-                    // Detailed error handling
-                    let errorMsg = "";
-                    switch(error.code) {
-                        case error.PERMISSION_DENIED:
-                            errorMsg = "ፍቃድ አልተሰጠም። እባክዎ ብራውዘሩ አካባቢ እንዲያገኝ ፍቃድ ይስጡ።";
-                            break;
-                        case error.POSITION_UNAVAILABLE:
-                            errorMsg = "የአካባቢ መረጃ አልተገኘም። ኢንተርኔትዎን ያረጋግጡ።";
-                            break;
-                        case error.TIMEOUT:
-                            errorMsg = "አካባቢ ፍለጋ ጊዜው አልፎበታል።";
-                            break;
-                        default:
-                            errorMsg = "ያልታወቀ ስህተት ተፈጥሯል።";
-                            break;
-                    }
-                    statusText.innerText = errorMsg;
-                    listContainer.innerHTML = "<p style='color:red; text-align:center;'>እባክዎ ከታች ያለውን ቁልፍ ተጭነው የአዲስ አበባ ሰዓት ይመልከቱ።</p><button class='btn-fallback' onclick='loadFallbackTimes()'>አዲስ አበባ ሰዓት አሳይ</button>";
+                    // If GPS fails, tell user to use the search box
+                    statusText.innerText = "GPS አልሰራም። እባክዎ ከተማዎን ከላይ ይፃፉ (Type City above)።";
+                    listContainer.innerHTML = "<p style='color:orange; text-align:center;'>ማስታወሻ፡ ይህን ፋይል ከስልክዎ ላይ በቀጥታ ካስጀመሩ (file://) GPS አይሰራም። እባክዎ ከተማ ይፃፉ።</p>";
                 },
-                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
             );
+        }
+
+        function searchCity() {
+            const city = document.getElementById('city-input').value.trim();
+            if(!city) {
+                alert("እባክዎ የከተማ ስም ይፃፉ (Please type a city name)");
+                return;
+            }
+
+            const statusText = document.getElementById('location-status');
+            const listContainer = document.getElementById('prayer-times-list');
+            
+            statusText.innerText = `በመፈለግ ላይ: ${city}...`;
+            listContainer.innerHTML = "<p style='text-align:center; color:var(--primary);'>በመጫን ላይ...</p>";
+
+            const date = new Date();
+            const formattedDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
+            // Using Aladhan API City Search
+            const url = `https://api.aladhan.com/v1/timingsByCity/${formattedDate}?city=${encodeURIComponent(city)}&country=&method=2`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if(data.code === 200) {
+                        displayTimes(data.data.timings, city);
+                        statusText.innerText = `የ ${city} ሰዓት`;
+                    } else {
+                        throw new Error("City not found");
+                    }
+                })
+                .catch(error => {
+                    listContainer.innerHTML = "<p style='color:red; text-align:center;'>ከተማው አልተገኘም። እባክዎ በእንግሊዝኛ በትክክል ይፃፉ (e.g. Addis Ababa)።</p>";
+                    statusText.innerText = "ስህተት";
+                });
         }
 
         function fetchPrayerTimes(lat, lng) {
@@ -293,38 +327,28 @@
             const url = `https://api.aladhan.com/v1/timings/${formattedDate}?latitude=${lat}&longitude=${lng}&method=2`;
 
             fetch(url)
-                .then(response => {
-                    if(!response.ok) throw new Error("Network response was not ok");
-                    return response.json();
-                })
+                .then(response => response.json())
                 .then(data => {
-                    const timings = data.data.timings;
-                    const formatTime = (timeStr) => timeStr.split(' ')[0];
-
-                    listContainer.innerHTML = `
-                        <div class="prayer-item"><span class="prayer-name">ፈጅር (Fajr)</span> <span class="prayer-time">${formatTime(timings.Fajr)}</span></div>
-                        <div class="prayer-item"><span class="prayer-name">ዙህር (Dhuhr)</span> <span class="prayer-time">${formatTime(timings.Dhuhr)}</span></div>
-                        <div class="prayer-item"><span class="prayer-name">ዐስር (Asr)</span> <span class="prayer-time">${formatTime(timings.Asr)}</span></div>
-                        <div class="prayer-item"><span class="prayer-name">መግሪብ (Maghrib)</span> <span class="prayer-time">${formatTime(timings.Maghrib)}</span></div>
-                        <div class="prayer-item"><span class="prayer-name">ዒሻእ (Isha)</span> <span class="prayer-time">${formatTime(timings.Isha)}</span></div>
-                    `;
+                    displayTimes(data.data.timings, "GPS Location");
                 })
                 .catch(error => {
-                    listContainer.innerHTML = "<p style='color:red; text-align:center;'>ኢንተርኔት ወይም ኤፒአይ ስህተት አለ። እባክዎ ኢንተርኔትዎን ያረጋግጡ።</p>";
+                    listContainer.innerHTML = "<p style='color:red; text-align:center;'>ኢንተርኔት ስህተት አለ።</p>";
                 });
         }
 
-        // Fallback for testing if GPS fails (Addis Ababa Coordinates)
-        function loadFallbackTimes() {
-            document.getElementById('location-status').innerText = "የአዲስ አበባ ሰዓት (Fallback)";
-            fetchPrayerTimes(9.0300, 38.7400);
-        }
+        function displayTimes(timings, locationName) {
+            const listContainer = document.getElementById('prayer-times-list');
+            const formatTime = (timeStr) => timeStr.split(' ')[0]; // Removes timezone info
 
-        // Initialize
-        window.onload = function() {
-            // We don't call getLocation() automatically anymore to prevent browser blocking.
-            // The user must click the button.
-        };
+            listContainer.innerHTML = `
+                <div style="text-align:center; color:var(--primary); font-weight:bold; margin-bottom:15px;">${locationName}</div>
+                <div class="prayer-item"><span class="prayer-name">ፈጅር (Fajr)</span> <span class="prayer-time">${formatTime(timings.Fajr)}</span></div>
+                <div class="prayer-item"><span class="prayer-name">ዙህር (Dhuhr)</span> <span class="prayer-time">${formatTime(timings.Dhuhr)}</span></div>
+                <div class="prayer-item"><span class="prayer-name">ዐስር (Asr)</span> <span class="prayer-time">${formatTime(timings.Asr)}</span></div>
+                <div class="prayer-item"><span class="prayer-name">መግሪብ (Maghrib)</span> <span class="prayer-time">${formatTime(timings.Maghrib)}</span></div>
+                <div class="prayer-item"><span class="prayer-name">ዒሻእ (Isha)</span> <span class="prayer-time">${formatTime(timings.Isha)}</span></div>
+            `;
+        }
     </script>
 </body>
 </html>
