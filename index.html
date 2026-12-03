@@ -4,24 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ኢማን ማደሻ - Iman Renewal</title>
-    <!-- Google Fonts for Amharic and English -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --primary: #d4af37; /* Gold */
+            --primary: #d4af37;
             --bg-dark: #0a0a0a;
             --card-bg: rgba(20, 20, 20, 0.85);
             --text-light: #e0e0e0;
             --text-muted: #a0a0a0;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
         body {
             font-family: 'Noto Sans Ethiopic', sans-serif;
@@ -38,7 +32,6 @@
             padding-bottom: 20px;
         }
 
-        /* Top Arabic Calligraphy Header */
         .header-arabic {
             font-family: 'Traditional Arabic', serif;
             color: var(--primary);
@@ -49,170 +42,86 @@
             width: 100%;
         }
 
-        .app-container {
-            width: 100%;
-            max-width: 500px;
-            padding: 15px;
-            margin-top: 10px;
-        }
+        .app-container { width: 100%; max-width: 500px; padding: 15px; margin-top: 10px; }
 
-        /* Tabs */
         .tabs {
-            display: flex;
-            justify-content: space-around;
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 5px;
-            margin-bottom: 20px;
+            display: flex; justify-content: space-around; background: var(--card-bg);
+            border-radius: 12px; padding: 5px; margin-bottom: 20px;
             border: 1px solid rgba(212, 175, 55, 0.3);
         }
 
         .tab-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-family: 'Noto Sans Ethiopic', sans-serif;
-            font-size: 0.9rem;
-            padding: 10px 15px;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            flex: 1;
+            background: none; border: none; color: var(--text-muted);
+            font-family: 'Noto Sans Ethiopic', sans-serif; font-size: 0.9rem;
+            padding: 10px 15px; cursor: pointer; border-radius: 8px;
+            transition: all 0.3s ease; flex: 1;
         }
 
-        .tab-btn.active {
-            background: var(--primary);
-            color: #000;
-            font-weight: bold;
-        }
+        .tab-btn.active { background: var(--primary); color: #000; font-weight: bold; }
+        .content-section { display: none; animation: fadeIn 0.4s ease; }
+        .content-section.active { display: block; }
 
-        .content-section {
-            display: none;
-            animation: fadeIn 0.4s ease;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .content-section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Tasbih Section */
+        /* Tasbih */
         .tasbih-container {
-            background: var(--card-bg);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 20px;
-            padding: 30px 20px;
-            text-align: center;
+            background: var(--card-bg); border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 20px; padding: 30px 20px; text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.8);
         }
 
         .tasbih-select {
-            width: 100%;
-            padding: 12px;
-            background: rgba(0,0,0,0.5);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            border-radius: 8px;
-            font-family: 'Noto Sans Ethiopic', sans-serif;
-            font-size: 1rem;
-            margin-bottom: 20px;
-            outline: none;
+            width: 100%; padding: 12px; background: rgba(0,0,0,0.5);
+            border: 1px solid var(--primary); color: var(--primary);
+            border-radius: 8px; font-family: 'Noto Sans Ethiopic', sans-serif;
+            font-size: 1rem; margin-bottom: 20px; outline: none;
         }
 
-        .counter-display {
-            font-size: 6rem;
-            font-weight: bold;
-            color: var(--primary);
-            margin: 20px 0;
-            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-        }
+        .counter-display { font-size: 6rem; font-weight: bold; color: var(--primary); margin: 20px 0; text-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
 
         .tap-btn {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
+            width: 150px; height: 150px; border-radius: 50%;
             background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, rgba(0,0,0,0.8) 100%);
-            border: 3px solid var(--primary);
-            color: var(--primary);
-            font-size: 1.2rem;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 0 auto 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.1s;
+            border: 3px solid var(--primary); color: var(--primary);
+            font-size: 1.2rem; font-weight: bold; cursor: pointer;
+            margin: 0 auto 20px; display: flex; justify-content: center;
+            align-items: center; transition: transform 0.1s;
             box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
         }
 
-        .tap-btn:active {
-            transform: scale(0.95);
-            background: radial-gradient(circle, rgba(212,175,55,0.5) 0%, rgba(0,0,0,0.8) 100%);
+        .tap-btn:active { transform: scale(0.95); background: radial-gradient(circle, rgba(212,175,55,0.5) 0%, rgba(0,0,0,0.8) 100%); }
+
+        .reset-btn { background: transparent; border: 1px solid #555; color: #aaa; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-family: inherit; }
+
+        /* Salat */
+        .salat-container { background: var(--card-bg); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 15px; padding: 20px; }
+        
+        .salat-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; text-align: center; }
+        
+        .btn-location {
+            background: var(--primary); color: #000; border: none; padding: 10px 15px;
+            border-radius: 8px; font-weight: bold; cursor: pointer; font-family: inherit;
+            display: flex; justify-content: center; align-items: center; gap: 5px;
+        }
+        .btn-location:active { background: #b5952f; }
+        
+        .btn-fallback {
+            background: transparent; color: var(--primary); border: 1px solid var(--primary);
+            padding: 8px; border-radius: 8px; margin-top: 10px; cursor: pointer; font-family: inherit; font-size: 0.9rem;
         }
 
-        .reset-btn {
-            background: transparent;
-            border: 1px solid #555;
-            color: #aaa;
-            padding: 8px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        /* Salat Times Section */
-        .salat-container {
-            background: var(--card-bg);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 15px;
-            padding: 20px;
-        }
-
-        .salat-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #333;
-            padding-bottom: 10px;
-        }
-
-        .location-text {
-            color: var(--primary);
-            font-size: 0.9rem;
-        }
-
-        .prayer-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px dashed #333;
-            font-size: 1.1rem;
-        }
-
+        .location-text { color: var(--primary); font-size: 0.9rem; margin-top: 10px; font-weight: bold; }
+        .prayer-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #333; font-size: 1.1rem; }
         .prayer-item:last-child { border-bottom: none; }
         .prayer-name { color: var(--text-muted); }
         .prayer-time { color: var(--primary); font-weight: bold; }
 
-        /* Dhikr List Section */
-        .dhikr-card {
-            background: var(--card-bg);
-            border-left: 4px solid var(--primary);
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-
+        /* Dhikr */
+        .dhikr-card { background: var(--card-bg); border-left: 4px solid var(--primary); border-radius: 8px; padding: 15px; margin-bottom: 15px; }
         .dhikr-title { color: var(--primary); font-weight: bold; margin-bottom: 10px; font-size: 1.1rem; }
         .dhikr-arabic { text-align: right; font-size: 1.5rem; margin-bottom: 10px; color: #fff; font-family: 'Traditional Arabic', serif; }
         .dhikr-translit { color: #bbb; font-style: italic; margin-bottom: 5px; font-size: 0.95rem; }
         .dhikr-meaning { color: #888; font-size: 0.9rem; }
-
-        .loading-text { text-align: center; color: var(--primary); }
     </style>
 </head>
 <body>
@@ -221,7 +130,6 @@
 
     <div class="app-container">
         
-        <!-- Navigation Tabs -->
         <div class="tabs">
             <button class="tab-btn active" onclick="switchTab('tasbih')">ተስቢሕ</button>
             <button class="tab-btn" onclick="switchTab('salat')">ሰላት</button>
@@ -237,7 +145,6 @@
                     <option value="34">አሏሁ አክበር (34)</option>
                     <option value="100">አስተግፊሩሏህ (100)</option>
                     <option value="100" selected>ላ ኢላሀ ኢለሏህ (100)</option>
-                    <!-- New Free/Unlimited Option -->
                     <option value="unlimited">ያልተገደበ ቆጣሪ (Free / Unlimited)</option>
                 </select>
 
@@ -255,10 +162,15 @@
             <div class="salat-container">
                 <div class="salat-header">
                     <h2>የሰላት ሰዓቶች</h2>
-                    <span class="location-text" id="location-status">GPS በመፈለግ ላይ...</span>
+                    <button class="btn-location" onclick="getLocation()">
+                        📍 የእኔን አካባቢ ፈልግ (Get My Location)
+                    </button>
+                    <span class="location-text" id="location-status">የአካባቢ ፍቃድ አልተሰጠም</span>
                 </div>
+                
                 <div id="prayer-times-list">
-                    <p class="loading-text">እባክዎ ይጠብቁ...</p>
+                    <p style="text-align:center; color: #888; margin-top:20px;">እባክዎ ከላይ ያለውን ቁልፍ ተጭነው አካባቢዎን ያግኙ።</p>
+                    <button class="btn-fallback" onclick="loadFallbackTimes()">አዲስ አበባ ሰዓት አሳይ (Show Addis Ababa Times)</button>
                 </div>
             </div>
         </div>
@@ -271,68 +183,45 @@
                 <div class="dhikr-translit">አነባበብ፦ ላ ኢላሀ ኢለሏህ</div>
                 <div class="dhikr-meaning">ትርጉም፦ ከአሏህ በስተቀር በእውነት የሚመለክ አምላክ የለም።</div>
             </div>
-
             <div class="dhikr-card">
                 <div class="dhikr-title">ኢስቲግፋር (ልብን ከኃጢአት ማጽጃ)</div>
                 <div class="dhikr-arabic">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</div>
                 <div class="dhikr-translit">አነባበብ፦ አስተግፊሩሏህ ወአቱቡ ኢለይህ</div>
                 <div class="dhikr-meaning">ትርጉም፦ አሏህን ምሕረት እጠይቃለሁ፤ ወደ እርሱም በጸጸት እመለሳለሁ።</div>
             </div>
-
             <div class="dhikr-card">
                 <div class="dhikr-title">ሐውቀላ (በአሏህ መመካት)</div>
                 <div class="dhikr-arabic">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div>
                 <div class="dhikr-translit">አነባበብ፦ ላ ሐውለ ወላ ቁወተ ኢላ ቢላህ</div>
                 <div class="dhikr-meaning">ትርጉም፦ በአሏህ እገዛ ቢሆን እንጂ ምንም ዓይነት ብልሃትም ሆነ ኃይል የለም።</div>
             </div>
-
             <div class="dhikr-card">
                 <div class="dhikr-title">ልብን በዲን ላይ ለማጽናት</div>
                 <div class="dhikr-arabic">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ</div>
                 <div class="dhikr-translit">አነባበብ፦ ያ ሙቀሊበል ቁሉብ፣ ሠቢት ቀልቢ ዐላ ዲኒክ</div>
                 <div class="dhikr-meaning">ትርጉም፦ አንተ ልቦችን ገለባባጭ የሆንክ ጌታ ሆይ! ልቤን በሃይማኖትህ (በኢስላም) ላይ አጽናልኝ።</div>
             </div>
-
-            <div class="dhikr-card">
-                <div class="dhikr-title">ኢማንን በልብ ውስጥ ለማስወደድ</div>
-                <div class="dhikr-arabic">اللَّهُمَّ حَبِّبْ إِلَيْنَا الْإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا</div>
-                <div class="dhikr-translit">አነባበብ፦ አሏሁመ ሐቢብ ኢለይነል ኢማነ ወዘዪንሁ ፊ ቁሉቢና</div>
-                <div class="dhikr-meaning">ትርጉም፦ አሏህ ሆይ! እምነትን (ኢማንን) ለእኛ ተወዳጅ አድርግልን፤ በልቦቻችንም ውስጥ አስውብልን።</div>
-            </div>
         </div>
     </div>
 
     <script>
-        // --- TAB NAVIGATION LOGIC ---
+        // --- TAB NAVIGATION ---
         function switchTab(tabId) {
-            document.querySelectorAll('.content-section').forEach(sec => {
-                sec.classList.remove('active');
-            });
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             event.target.classList.add('active');
         }
 
         // --- TASBIH LOGIC ---
         let count = 0;
-        let target = 100; // Default based on the selected option in HTML
+        let target = 100;
         let isUnlimited = false;
 
         function increment() {
             count++;
             document.getElementById('counter').innerText = count;
-            
-            if (navigator.vibrate) {
-                navigator.vibrate(50);
-            }
-
-            // Check if it's unlimited. If not, reset when target is passed.
-            if (!isUnlimited && count >= target) {
-                // Optional: Add a slight delay or sound here if you want
-                // count = 0; // Uncomment this to auto-reset immediately upon reaching target
-            }
+            if (navigator.vibrate) navigator.vibrate(50);
         }
 
         function resetCounter() {
@@ -341,9 +230,7 @@
         }
 
         function changeTarget() {
-            const select = document.getElementById('dhikr-select');
-            const val = select.value;
-            
+            const val = document.getElementById('dhikr-select').value;
             if (val === "unlimited") {
                 isUnlimited = true;
                 document.getElementById('target-display').innerText = "ያልተገደበ";
@@ -355,55 +242,88 @@
             resetCounter();
         }
 
-        // --- SALAT TIMES LOGIC (API & GPS) ---
-        function fetchPrayerTimes() {
+        // --- SALAT TIMES LOGIC ---
+        function getLocation() {
             const statusText = document.getElementById('location-status');
             const listContainer = document.getElementById('prayer-times-list');
 
             if (!navigator.geolocation) {
-                statusText.innerText = "GPS አይደገፍም";
-                listContainer.innerHTML = "<p style='color:red;'>እባክዎ የአካባቢ ፍቃድ ይስጡ።</p>";
+                statusText.innerText = "ብራውዘርዎ GPS አይደግፍም።";
                 return;
             }
+
+            statusText.innerText = "አካባቢ በመፈለግ ላይ... (እባክዎ ፍቃድ ይስጡ)";
+            listContainer.innerHTML = "<p style='text-align:center; color:var(--primary);'>በመጫን ላይ...</p>";
 
             navigator.geolocation.getCurrentPosition(
                 (position) => {
                     const lat = position.coords.latitude;
                     const lng = position.coords.longitude;
-                    statusText.innerText = "አካባቢ ተገኝቷል";
-
-                    const date = new Date();
-                    const formattedDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
-                    const url = `https://api.aladhan.com/v1/timings/${formattedDate}?latitude=${lat}&longitude=${lng}&method=2`;
-
-                    fetch(url)
-                        .then(response => response.json())
-                        .then(data => {
-                            const timings = data.data.timings;
-                            const formatTime = (timeStr) => timeStr.split(' ')[0];
-
-                            listContainer.innerHTML = `
-                                <div class="prayer-item"><span class="prayer-name">ፈጅር (Fajr)</span> <span class="prayer-time">${formatTime(timings.Fajr)}</span></div>
-                                <div class="prayer-item"><span class="prayer-name">ዙህር (Dhuhr)</span> <span class="prayer-time">${formatTime(timings.Dhuhr)}</span></div>
-                                <div class="prayer-item"><span class="prayer-name">ዐስር (Asr)</span> <span class="prayer-time">${formatTime(timings.Asr)}</span></div>
-                                <div class="prayer-item"><span class="prayer-name">መግሪብ (Maghrib)</span> <span class="prayer-time">${formatTime(timings.Maghrib)}</span></div>
-                                <div class="prayer-item"><span class="prayer-name">ዒሻእ (Isha)</span> <span class="prayer-time">${formatTime(timings.Isha)}</span></div>
-                            `;
-                        })
-                        .catch(error => {
-                            statusText.innerText = "መረጃ ማምጣት አልተቻለም";
-                            listContainer.innerHTML = "<p style='color:red;'>ኢንተርኔት ወይም ኤፒአይ ስህተት አለ።</p>";
-                        });
+                    statusText.innerText = `አካባቢ ተገኝቷል (Lat: ${lat.toFixed(2)}, Lon: ${lng.toFixed(2)})`;
+                    fetchPrayerTimes(lat, lng);
                 },
                 (error) => {
-                    statusText.innerText = "አካባቢ አልተፈቀደም";
-                    listContainer.innerHTML = "<p style='color:orange;'>የሰላት ሰዓት ለማየት እባክዎ የአካባቢ (Location) ፍቃድ ይስጡ።</p>";
-                }
+                    // Detailed error handling
+                    let errorMsg = "";
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMsg = "ፍቃድ አልተሰጠም። እባክዎ ብራውዘሩ አካባቢ እንዲያገኝ ፍቃድ ይስጡ።";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMsg = "የአካባቢ መረጃ አልተገኘም። ኢንተርኔትዎን ያረጋግጡ።";
+                            break;
+                        case error.TIMEOUT:
+                            errorMsg = "አካባቢ ፍለጋ ጊዜው አልፎበታል።";
+                            break;
+                        default:
+                            errorMsg = "ያልታወቀ ስህተት ተፈጥሯል።";
+                            break;
+                    }
+                    statusText.innerText = errorMsg;
+                    listContainer.innerHTML = "<p style='color:red; text-align:center;'>እባክዎ ከታች ያለውን ቁልፍ ተጭነው የአዲስ አበባ ሰዓት ይመልከቱ።</p><button class='btn-fallback' onclick='loadFallbackTimes()'>አዲስ አበባ ሰዓት አሳይ</button>";
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
             );
         }
 
+        function fetchPrayerTimes(lat, lng) {
+            const listContainer = document.getElementById('prayer-times-list');
+            const date = new Date();
+            const formattedDate = `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`;
+            const url = `https://api.aladhan.com/v1/timings/${formattedDate}?latitude=${lat}&longitude=${lng}&method=2`;
+
+            fetch(url)
+                .then(response => {
+                    if(!response.ok) throw new Error("Network response was not ok");
+                    return response.json();
+                })
+                .then(data => {
+                    const timings = data.data.timings;
+                    const formatTime = (timeStr) => timeStr.split(' ')[0];
+
+                    listContainer.innerHTML = `
+                        <div class="prayer-item"><span class="prayer-name">ፈጅር (Fajr)</span> <span class="prayer-time">${formatTime(timings.Fajr)}</span></div>
+                        <div class="prayer-item"><span class="prayer-name">ዙህር (Dhuhr)</span> <span class="prayer-time">${formatTime(timings.Dhuhr)}</span></div>
+                        <div class="prayer-item"><span class="prayer-name">ዐስር (Asr)</span> <span class="prayer-time">${formatTime(timings.Asr)}</span></div>
+                        <div class="prayer-item"><span class="prayer-name">መግሪብ (Maghrib)</span> <span class="prayer-time">${formatTime(timings.Maghrib)}</span></div>
+                        <div class="prayer-item"><span class="prayer-name">ዒሻእ (Isha)</span> <span class="prayer-time">${formatTime(timings.Isha)}</span></div>
+                    `;
+                })
+                .catch(error => {
+                    listContainer.innerHTML = "<p style='color:red; text-align:center;'>ኢንተርኔት ወይም ኤፒአይ ስህተት አለ። እባክዎ ኢንተርኔትዎን ያረጋግጡ።</p>";
+                });
+        }
+
+        // Fallback for testing if GPS fails (Addis Ababa Coordinates)
+        function loadFallbackTimes() {
+            document.getElementById('location-status').innerText = "የአዲስ አበባ ሰዓት (Fallback)";
+            fetchPrayerTimes(9.0300, 38.7400);
+        }
+
+        // Initialize
         window.onload = function() {
-            fetchPrayerTimes();
+            // We don't call getLocation() automatically anymore to prevent browser blocking.
+            // The user must click the button.
         };
     </script>
 </body>
